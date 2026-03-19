@@ -1,0 +1,27 @@
+services:
+  appium-mcp:
+    build: .
+    container_name: appium-mcp
+    privileged: true
+    devices:
+      - /dev/kvm
+    ports:
+      - "9745:9745"
+      - "6080:6080"
+    environment:
+      - EMULATOR_DEVICE=Samsung Galaxy S10
+      - APPIUM=true
+      - WEB_VNC=true
+      - CONFIG_PATH=/app/config.json
+      - LOG_LEVEL=info
+    volumes:
+      - ./config.json:/app/config.json
+      - ./src:/app/src:ro
+      - ./web:/app/web:ro
+      - ./tsconfig.json:/app/tsconfig.json:ro
+    restart: unless-stopped
+
+networks:
+  default:
+    name: mcp-network
+    external: true

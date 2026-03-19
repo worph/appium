@@ -1,0 +1,16 @@
+{
+  "port": 9745,
+  "hostname": "appiummcp",
+  "emulator": {
+    "device": "Samsung Galaxy S10",
+    "version": "14.0",
+    "headless": false
+  },
+  "appium": {
+    "host": "localhost",
+    "port": 4723,
+    "basePath": "",
+    "sessionTimeout": 300,
+    "autoCreateSession": true
+  }
+}
